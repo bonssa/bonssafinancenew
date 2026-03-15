@@ -21,9 +21,9 @@
                     fontFamily: { sans: ['Poppins', 'sans-serif'] },
                     colors: {
                         primary: '#3b82f6',
-                        dark: '#121212', // Latar belakang abu-abu sangat gelap
-                        darkPanel: '#1e1e1e', // Panel abu-abu gelap
-                        darkSurface: '#2d2d2d', // Permukaan input/elemen
+                        dark: '#121212', // Abu-abu sangat gelap
+                        darkPanel: '#1e1e1e', 
+                        darkSurface: '#2d2d2d',
                     }
                 }
             }
@@ -35,14 +35,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
-        /* Base Styles & Custom Scrollbar */
         body { font-family: 'Poppins', sans-serif; transition: background-color 0.3s, color 0.3s; }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         .dark ::-webkit-scrollbar-thumb { background: #444; }
 
-        /* 3D Glassmorphism Utilities */
+        /* Glassmorphism Effects */
         .glass {
             background: rgba(255, 255, 255, 0.7);
             backdrop-filter: blur(12px);
@@ -52,7 +51,7 @@
         }
         .dark .glass {
             background: rgba(30, 30, 30, 0.95);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.6);
         }
         
@@ -63,14 +62,13 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.5);
             transition: all 0.2s;
         }
-        .btn-glass:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.6); }
+        .btn-glass:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
         .btn-glass:active { transform: translateY(0); }
         
         .dark .btn-glass {
-            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            color: #ffffff;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
         }
 
         /* Inputs */
@@ -80,28 +78,31 @@
         }
         .input-glass:focus { background: #fff; border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
         .dark .input-glass {
-            background: rgba(45, 45, 45, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #ffffff;
+            background: rgba(45, 45, 45, 0.8); border: 1px solid rgba(255,255,255,0.1); color: #cbd5e1;
         }
         .dark .input-glass:focus { background: rgba(60, 60, 60, 1); border-color: #3b82f6; }
 
         /* Table Styles */
         table { width: 100%; border-collapse: separate; border-spacing: 0; }
-        th { background: rgba(241, 245, 249, 0.8); text-transform: uppercase; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; padding: 12px 16px; border-bottom: 2px solid #e2e8f0; }
+        th { background: rgba(241, 245, 249, 0.8); text-transform: uppercase; font-size: 0.75rem; font-weight: 600; padding: 12px 16px; border-bottom: 2px solid #e2e8f0; }
         td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.875rem; }
-        .dark th { background: rgba(45, 45, 45, 0.8); border-bottom-color: #333; color: #ffffff; }
-        .dark td { border-bottom-color: #222; color: #eeeeee; }
+        .dark th { background: rgba(45, 45, 45, 0.8); border-bottom-color: #333; color: #cbd5e1; }
+        .dark td { border-bottom-color: #222; color: #94a3b8; }
         tr:hover td { background: rgba(59, 130, 246, 0.05); }
         .dark tr:hover td { background: rgba(255, 255, 255, 0.02); }
 
-        /* Status Badges */
+        /* Status Badges & Select Fix */
         .status-dp { background: #fef08a; color: #854d0e; }
         .status-payable { background: #fed7aa; color: #9a3412; }
         .status-progress { background: #bae6fd; color: #075985; }
         .status-paid { background: #bbf7d0; color: #166534; }
-        .dark .status-dp { background: rgba(234, 179, 8, 0.2); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.5); }
-        .dark .status-payable { background: rgba(249, 115, 22, 0.2); color: #fdba74; border: 1px solid rgba(249, 115, 22, 0.5); }
-        .dark .status-progress { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.5); }
-        .dark .status-paid { background: rgba(34, 197, 94, 0.2); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.5); }
+        .dark .status-dp { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+        .dark .status-payable { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+        .dark .status-progress { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; }
+        .dark .status-paid { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+        
+        /* Dropdown fix for visibility */
+        .dark select option { background-color: #1e1e1e; color: #cbd5e1; }
 
         .hidden-page { display: none !important; }
         .medal-1 { color: #FFD700; text-shadow: 0 0 8px rgba(255,215,0,0.6); }
@@ -116,7 +117,7 @@
         .dark .custom-scrollbar::-webkit-scrollbar-thumb { background: #444; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-dark dark:text-white min-h-screen flex flex-col items-center antialiased">
+<body class="bg-slate-50 text-slate-800 dark:bg-dark dark:text-slate-400 min-h-screen flex flex-col items-center antialiased">
 
     <!-- LOGIN & REGISTRATION PAGE -->
     <div id="auth-page" class="w-full min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
@@ -128,55 +129,52 @@
                 <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-xl">
                     <i class="fas fa-chart-line text-3xl"></i>
                 </div>
-                <h1 class="text-2xl font-bold tracking-tight dark:text-white">DATA FINANCE</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400">Jersey Production Management</p>
+                <h1 class="text-2xl font-bold tracking-tight dark:text-slate-200">DATA FINANCE</h1>
+                <p class="text-sm text-slate-500 dark:text-slate-500">Jersey Production Management</p>
             </div>
 
-            <form id="login-form" onsubmit="handleLogin(event)">
+            <form id="login-form" onsubmit="handleLogin(event)" autocomplete="off">
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Username</label>
-                        <input type="text" id="login-user" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="Masukkan username">
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Username</label>
+                        <input type="text" id="login-user" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="Masukkan username" autocomplete="off">
                     </div>
                     <div class="relative">
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Password</label>
-                        <input type="password" id="login-pass" required class="input-glass w-full px-4 py-3 rounded-xl pr-10" placeholder="••••••••">
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Password</label>
+                        <input type="password" id="login-pass" required class="input-glass w-full px-4 py-3 rounded-xl pr-10" placeholder="••••••••" autocomplete="new-password">
                         <button type="button" onclick="togglePassword('login-pass', 'eye-login')" class="absolute right-3 top-9 text-slate-400 hover:text-blue-500">
                             <i id="eye-login" class="fas fa-eye-slash"></i>
                         </button>
                     </div>
-                    <button type="submit" class="btn-glass w-full py-3 rounded-xl font-bold text-blue-600 dark:text-white mt-6 uppercase tracking-wider">
+                    <button type="submit" class="btn-glass w-full py-3 rounded-xl font-bold text-blue-600 dark:text-slate-200 mt-6 uppercase tracking-wider">
                         Masuk Ke Aplikasi
                     </button>
-                    <p class="text-center text-sm mt-4 dark:text-slate-400">Belum punya akun? <a href="#" onclick="toggleAuth()" class="text-blue-500 font-semibold hover:underline">Registrasi Akun</a></p>
+                    <p class="text-center text-sm mt-4 dark:text-slate-500">Belum punya akun? <a href="#" onclick="toggleAuth()" class="text-blue-500 font-semibold hover:underline">Registrasi Akun</a></p>
                 </div>
             </form>
 
-            <form id="register-form" onsubmit="handleRegister(event)" class="hidden">
+            <form id="register-form" onsubmit="handleRegister(event)" class="hidden" autocomplete="off">
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Nama Lengkap</label>
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Nama Lengkap</label>
                         <input type="text" id="reg-name" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="Nama Anda">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Contact (WA)</label>
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Contact (WA)</label>
                         <input type="text" id="reg-contact" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="0812..." oninput="formatPhone(this)">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Username</label>
-                        <input type="text" id="reg-user" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="Pilih username">
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Username</label>
+                        <input type="text" id="reg-user" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="Pilih username" autocomplete="off">
                     </div>
-                    <div class="relative">
-                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-300">Password</label>
-                        <input type="password" id="reg-pass" required class="input-glass w-full px-4 py-3 rounded-xl pr-10" placeholder="••••••••">
-                        <button type="button" onclick="togglePassword('reg-pass', 'eye-reg')" class="absolute right-3 top-9 text-slate-400 hover:text-blue-500">
-                            <i id="eye-reg" class="fas fa-eye-slash"></i>
-                        </button>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1 uppercase tracking-wide text-slate-600 dark:text-slate-500">Password</label>
+                        <input type="password" id="reg-pass" required class="input-glass w-full px-4 py-3 rounded-xl" placeholder="••••••••" autocomplete="new-password">
                     </div>
-                    <button type="submit" class="btn-glass w-full py-3 rounded-xl font-bold text-blue-600 dark:text-white mt-6 uppercase tracking-wider">
+                    <button type="submit" class="btn-glass w-full py-3 rounded-xl font-bold text-blue-600 dark:text-slate-200 mt-6 uppercase tracking-wider">
                         Daftar Akun
                     </button>
-                    <p class="text-center text-sm mt-4 dark:text-slate-400">Sudah punya akun? <a href="#" onclick="toggleAuth()" class="text-blue-500 font-semibold hover:underline">Kembali Login</a></p>
+                    <p class="text-center text-sm mt-4 dark:text-slate-500">Sudah punya akun? <a href="#" onclick="toggleAuth()" class="text-blue-500 font-semibold hover:underline">Kembali Login</a></p>
                 </div>
             </form>
         </div>
@@ -185,89 +183,80 @@
     <!-- MAIN APPLICATION -->
     <div id="main-app" class="hidden w-full h-screen flex overflow-hidden">
         
-        <aside class="w-64 glass border-r border-slate-200 dark:border-white/10 flex flex-col z-20 transition-all duration-300 relative">
-            <div class="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-white/10">
+        <aside class="w-64 glass border-r border-slate-200 dark:border-white/5 flex flex-col z-20 transition-all duration-300 relative">
+            <div class="p-6 flex items-center gap-3 border-b border-slate-200 dark:border-white/5">
                 <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-md">
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div>
                     <h2 class="font-bold text-lg leading-tight tracking-tight dark:text-white">FINANCE</h2>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Jersey Pro</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-500">Jersey Pro</p>
                 </div>
             </div>
             
-            <nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="nav-menu">
-                <button onclick="nav('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all bg-blue-50 text-blue-600 dark:bg-white/10 dark:text-white font-semibold">
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto custom-scrollbar" id="nav-menu">
+                <button onclick="nav('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5">
                     <i class="fas fa-home w-5"></i> Dashboard
                 </button>
-                <button onclick="nav('data')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
+                <button onclick="nav('data')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5">
                     <i class="fas fa-table w-5"></i> Data Pemesanan
                 </button>
-                <button onclick="nav('grafik')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
+                <button onclick="nav('grafik')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5">
                     <i class="fas fa-chart-bar w-5"></i> Grafik
                 </button>
-                <button onclick="nav('calendar')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
-                    <i class="fas fa-calendar-alt w-5"></i> Calendar
+                <button onclick="nav('calendar')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5">
+                    <i class="fas fa-calendar-alt w-5"></i> Kalender
                 </button>
                 
-                <div id="admin-menu" class="hidden pt-4 mt-4 border-t border-slate-200 dark:border-white/10">
+                <div id="admin-menu" class="hidden pt-4 mt-4 border-t border-slate-200 dark:border-white/5">
                     <p class="px-4 text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider">Maintenance</p>
-                    <button onclick="nav('admin')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-all">
+                    <button onclick="nav('admin')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/10 transition-all">
                         <i class="fas fa-users-cog w-5"></i> Kelola User
                     </button>
                 </div>
             </nav>
 
-            <div class="p-4 border-t border-slate-200 dark:border-white/10">
+            <div class="p-4 border-t border-slate-200 dark:border-white/5">
                 <div class="flex items-center justify-between mb-4 px-2">
                     <div class="flex items-center gap-2">
-                        <i class="fas fa-user-circle text-2xl text-slate-400 dark:text-slate-300"></i>
+                        <i class="fas fa-user-circle text-2xl text-slate-400 dark:text-slate-500"></i>
                         <div class="text-sm">
                             <p id="user-display-name" class="font-bold dark:text-white">User</p>
-                            <p id="user-role-badge" class="text-xs text-slate-500 dark:text-slate-400">Admin</p>
+                            <p id="user-role-badge" class="text-xs text-slate-500 dark:text-slate-500">Admin</p>
                         </div>
                     </div>
                 </div>
-                <button onclick="logout()" class="w-full py-2 px-4 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/50 dark:text-red-400 dark:hover:bg-red-900/30 transition-all flex items-center justify-center gap-2 text-sm font-semibold">
-                    <i class="fas fa-sign-out-alt"></i> Logout Aplikasi
+                <button onclick="logout()" class="w-full py-2 px-4 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/30 dark:text-red-400 dark:hover:bg-red-900/10 transition-all flex items-center justify-center gap-2 text-sm font-semibold">
+                    <i class="fas fa-sign-out-alt"></i> Keluar Aplikasi
                 </button>
             </div>
         </aside>
 
         <main class="flex-1 flex flex-col h-screen overflow-hidden relative">
-            <header class="glass h-16 border-b border-slate-200 dark:border-white/10 flex items-center justify-between px-6 z-10 shrink-0">
+            <header class="glass h-16 border-b border-slate-200 dark:border-white/5 flex items-center justify-between px-6 z-10 shrink-0">
                 <div class="flex items-center gap-4">
-                    <button onclick="nav('dashboard')" id="global-back-btn" class="hidden text-slate-500 dark:text-slate-200 hover:text-blue-500 transition-colors flex items-center gap-2">
+                    <button onclick="nav('dashboard')" id="global-back-btn" class="hidden text-slate-500 dark:text-slate-400 hover:text-blue-500 transition-colors flex items-center gap-2">
                         <i class="fas fa-arrow-left"></i> <span class="text-sm font-semibold">Kembali</span>
                     </button>
-                    <!-- Judul Halaman di Header -->
                     <h2 id="page-title" class="font-bold text-xl hidden md:block tracking-tight text-slate-800 dark:text-white">Dashboard</h2>
                 </div>
                 
                 <div class="flex items-center gap-3">
                     <div class="flex items-center gap-2 bg-slate-100 dark:bg-white/5 p-1 rounded-lg border border-slate-200 dark:border-white/10">
-                        <select id="filter-month" onchange="refreshAll()" class="bg-transparent text-sm font-medium focus:outline-none px-2 py-1 cursor-pointer dark:text-white">
+                        <select id="filter-month" onchange="refreshAll()" class="bg-transparent text-sm font-medium focus:outline-none px-2 py-1 cursor-pointer dark:text-slate-300">
                             <option value="all">Semua Bulan</option>
-                            <option value="01">Januari</option>
-                            <option value="02">Februari</option>
-                            <option value="03">Maret</option>
-                            <option value="04">April</option>
-                            <option value="05">Mei</option>
-                            <option value="06">Juni</option>
-                            <option value="07">Juli</option>
-                            <option value="08">Agustus</option>
-                            <option value="09">September</option>
-                            <option value="10">Oktober</option>
-                            <option value="11">November</option>
-                            <option value="12">Desember</option>
+                            <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+                            <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+                            <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+                            <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
                         </select>
-                        <div class="w-px h-4 bg-slate-300 dark:bg-white/20"></div>
-                        <select id="filter-year" onchange="refreshAll()" class="bg-transparent text-sm font-medium focus:outline-none px-2 py-1 cursor-pointer dark:text-white">
+                        <div class="w-px h-4 bg-slate-300 dark:bg-white/10"></div>
+                        <select id="filter-year" onchange="refreshAll()" class="bg-transparent text-sm font-medium focus:outline-none px-2 py-1 cursor-pointer dark:text-slate-300">
                             <option value="all">Semua Tahun</option>
                         </select>
                     </div>
 
-                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors border border-slate-200 dark:border-white/10 shadow-sm">
+                    <button onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors border border-slate-200 dark:border-white/10 shadow-sm">
                         <i id="theme-icon" class="fas fa-moon"></i>
                     </button>
                 </div>
@@ -277,67 +266,55 @@
                 
                 <!-- PAGE: DASHBOARD -->
                 <div id="page-dashboard" class="page-content space-y-6 max-w-7xl mx-auto">
-                    
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="glass p-6 rounded-2xl relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity"><i class="fas fa-wallet text-6xl text-blue-500"></i></div>
-                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide">Total Income</p>
-                            <h3 class="text-3xl font-bold mt-2 dark:text-white" id="dash-income">Rp 0</h3>
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i class="fas fa-wallet text-6xl text-blue-500"></i></div>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-white uppercase tracking-wide">Total Income</p>
+                            <h3 class="text-3xl font-bold mt-2 dark:text-slate-200" id="dash-income">Rp 0</h3>
                         </div>
                         <div class="glass p-6 rounded-2xl relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity"><i class="fas fa-cogs text-6xl text-red-500"></i></div>
-                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide">Produksi</p>
-                            <h3 class="text-3xl font-bold mt-2 text-red-600 dark:text-red-400" id="dash-cost">Rp 0</h3>
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i class="fas fa-cogs text-6xl text-red-500"></i></div>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-white uppercase tracking-wide">Produksi</p>
+                            <h3 class="text-3xl font-bold mt-2 text-red-600 dark:text-red-500" id="dash-cost">Rp 0</h3>
                         </div>
                         <div class="glass p-6 rounded-2xl relative overflow-hidden group">
-                            <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-40 transition-opacity"><i class="fas fa-chart-pie text-6xl text-emerald-500"></i></div>
-                            <p class="text-sm font-semibold text-slate-500 dark:text-slate-300 uppercase tracking-wide">Total Profit</p>
-                            <h3 class="text-3xl font-bold mt-2 text-emerald-600 dark:text-emerald-400" id="dash-profit">Rp 0</h3>
+                            <div class="absolute top-0 right-0 p-4 opacity-10"><i class="fas fa-chart-pie text-6xl text-emerald-500"></i></div>
+                            <p class="text-sm font-semibold text-slate-500 dark:text-white uppercase tracking-wide">Total Profit</p>
+                            <h3 class="text-3xl font-bold mt-2 text-emerald-600 dark:text-emerald-500" id="dash-profit">Rp 0</h3>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div class="glass p-6 rounded-2xl lg:col-span-2">
-                            <h3 class="font-bold text-lg mb-4 dark:text-white"><i class="fas fa-chart-area mr-2 text-blue-500"></i>Statistik Keuangan</h3>
-                            <div class="h-64 w-full relative">
-                                <canvas id="dashChart"></canvas>
-                            </div>
+                            <h3 class="font-bold text-lg mb-4 dark:text-white">Statistik Keuangan</h3>
+                            <div class="h-64 w-full relative"><canvas id="dashChart"></canvas></div>
                         </div>
-
                         <div class="flex flex-col gap-6">
                             <div class="glass p-5 rounded-2xl flex-1">
-                                <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-slate-500 dark:text-slate-300"><i class="fas fa-tshirt mr-2"></i>Top 10 Quantity</h3>
+                                <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-slate-500 dark:text-white">Top 10 Quantity</h3>
                                 <div class="space-y-2 text-sm" id="top-qty-list"></div>
                             </div>
                             <div class="glass p-5 rounded-2xl flex-1">
-                                <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-slate-500 dark:text-slate-300"><i class="fas fa-money-bill-wave mr-2"></i>Top 10 Produksi</h3>
+                                <h3 class="font-bold text-sm mb-3 uppercase tracking-wide text-slate-500 dark:text-white">Top 10 Produksi</h3>
                                 <div class="space-y-2 text-sm" id="top-cost-list"></div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- DASHBOARD LIST TABLE (LATEST ORDERS) -->
                     <div class="glass p-6 rounded-2xl">
-                        <h3 class="font-bold text-lg mb-4 dark:text-white flex items-center">
-                            <i class="fas fa-list-ul mr-2 text-blue-500"></i>
-                            Daftar Pemesanan Terbaru (Prioritas Belum Bayar)
-                        </h3>
-                        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10 bg-white/30 dark:bg-white/5">
+                        <h3 class="font-bold text-lg mb-4 dark:text-white flex items-center"><i class="fas fa-list-ul mr-2 text-blue-500"></i>Pemesanan Terbaru</h3>
+                        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/5 bg-white/30 dark:bg-white/5">
                             <table class="w-full text-left whitespace-nowrap">
                                 <thead>
                                     <tr class="dark:text-white">
                                         <th class="text-xs">Nama Pemesan</th>
                                         <th class="text-center text-xs">Qty</th>
-                                        <th class="text-right text-xs">DP</th>
-                                        <th class="text-right text-xs">HPP</th>
                                         <th class="text-right text-xs">Sisa</th>
                                         <th class="text-right text-xs">Profit</th>
                                         <th class="text-center text-xs">Status</th>
                                     </tr>
                                 </thead>
-                                <tbody id="dash-order-list">
-                                    <!-- Populated by renderDashboard -->
-                                </tbody>
+                                <tbody id="dash-order-list"></tbody>
                             </table>
                         </div>
                     </div>
@@ -345,100 +322,57 @@
 
                 <!-- PAGE: DATA PEMESANAN -->
                 <div id="page-data" class="page-content hidden-page space-y-6 max-w-full mx-auto">
-                    <div class="glass rounded-2xl p-6 flex flex-col h-[calc(100vh-120px)]">
+                    <div class="glass rounded-2xl p-6 flex flex-col h-[calc(100vh-140px)]">
                         <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
                             <div class="flex items-center gap-2">
-                                <button onclick="openModal()" class="btn-glass px-4 py-2 rounded-xl text-blue-600 dark:text-white font-bold text-sm flex items-center gap-2">
-                                    <i class="fas fa-plus"></i> Tambah Pesanan
-                                </button>
-                                <button onclick="bulkDelete()" class="px-4 py-2 rounded-xl border border-red-200 text-red-500 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400 dark:hover:bg-red-900/20 text-sm font-semibold transition-all">
-                                    <i class="fas fa-trash"></i> Hapus Terpilih
-                                </button>
+                                <button onclick="openModal()" class="btn-glass px-4 py-2 rounded-xl text-blue-600 dark:text-white font-bold text-sm"><i class="fas fa-plus mr-2"></i>Tambah</button>
+                                <button onclick="bulkDelete()" class="px-4 py-2 rounded-xl border border-red-200 text-red-500 hover:bg-red-50 dark:border-red-900/20 text-sm font-semibold"><i class="fas fa-trash"></i></button>
                             </div>
                             <div class="flex items-center gap-2">
-                                <button onclick="exportExcel()" class="btn-glass px-4 py-2 rounded-xl text-emerald-600 dark:text-white font-bold text-sm flex items-center gap-2">
-                                    <i class="fas fa-file-excel"></i> Excel
-                                </button>
-                                <input type="text" id="search-data" onkeyup="renderTable()" placeholder="Cari nama..." class="input-glass px-4 py-2 rounded-xl text-sm w-48">
+                                <button onclick="exportExcel()" class="btn-glass px-4 py-2 rounded-xl text-emerald-600 dark:text-white font-bold text-sm"><i class="fas fa-file-excel mr-2"></i>Excel</button>
+                                <input type="text" id="search-data" onkeyup="renderTable()" placeholder="Cari..." class="input-glass px-4 py-2 rounded-xl text-sm w-48">
                             </div>
                         </div>
-
-                        <div class="flex-1 overflow-auto rounded-xl border border-slate-200 dark:border-white/10 bg-white/50 dark:bg-white/5">
+                        <div class="flex-1 overflow-auto rounded-xl border border-slate-200 dark:border-white/5 bg-white/50 dark:bg-white/5">
                             <table class="w-full text-left whitespace-nowrap">
                                 <thead class="sticky top-0 z-10">
                                     <tr>
-                                        <th class="w-10 text-center"><input type="checkbox" id="checkAll" onchange="toggleAllChecks(this)" class="rounded text-blue-500"></th>
-                                        <th class="w-12">No</th>
-                                        <th>Status</th>
-                                        <th>Deadline</th>
-                                        <th>Nama Pemesan</th>
-                                        <th class="text-right">DP</th>
-                                        <th class="text-right">HPP</th>
-                                        <th class="text-right">Income</th>
-                                        <th class="text-right">Profit</th>
-                                        <th class="text-center">Aksi</th>
+                                        <th class="w-10 text-center"><input type="checkbox" id="checkAll" onchange="toggleAllChecks(this)" class="rounded"></th>
+                                        <th class="dark:text-white">No</th>
+                                        <th class="dark:text-white">Status</th>
+                                        <th class="dark:text-white">Deadline</th>
+                                        <th class="dark:text-white">Nama Pemesan</th>
+                                        <th class="text-right dark:text-white">Income</th>
+                                        <th class="text-right dark:text-white">Profit</th>
+                                        <th class="text-center dark:text-white">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="table-body"></tbody>
                             </table>
-                            <div id="table-empty" class="hidden py-10 text-center text-slate-400 dark:text-slate-500">
-                                <i class="fas fa-folder-open text-4xl mb-3"></i><p>Tidak ada data pesanan.</p>
-                            </div>
+                            <div id="table-empty" class="hidden py-10 text-center text-slate-400">Data tidak ditemukan.</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- PAGE: GRAFIK -->
                 <div id="page-grafik" class="page-content hidden-page space-y-6 max-w-6xl mx-auto">
-                    <div class="glass p-6 rounded-2xl flex items-center gap-4 border-l-4 border-l-blue-500 shadow-lg" id="grafik-advice-box">
-                        <div class="w-14 h-14 bg-blue-100 dark:bg-white/10 rounded-full flex items-center justify-center text-blue-600 dark:text-white">
-                            <i class="fas fa-chart-line text-2xl"></i>
-                        </div>
-                        <div class="flex-1">
-                            <h4 class="font-bold text-lg dark:text-white">Analisa Profitabilitas</h4>
-                            <p class="text-sm text-slate-600 dark:text-slate-300" id="grafik-advice-text">Menganalisa data keuangan...</p>
-                        </div>
-                        <div class="hidden md:flex flex-col items-end border-l border-slate-200 dark:border-white/10 pl-4">
-                            <span class="text-xs text-slate-500 uppercase font-bold dark:text-slate-400">Total Profit</span>
-                            <span class="font-bold text-xl text-emerald-500" id="avg-profit-val">Rp 0</span>
+                    <div class="glass p-6 rounded-2xl flex items-center gap-4 border-l-4 border-l-blue-500">
+                        <div class="w-12 h-12 bg-blue-100 dark:bg-white/10 rounded-full flex items-center justify-center text-blue-600 dark:text-white"><i class="fas fa-chart-line text-xl"></i></div>
+                        <div>
+                            <h4 class="font-bold dark:text-white">Analisa Profitabilitas</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400" id="grafik-advice-text">Memuat data...</p>
+                            <!-- Menambahkan ID yang hilang untuk mencegah eror JS -->
+                            <p id="avg-profit-val" class="text-lg font-bold text-emerald-500 mt-1"></p>
                         </div>
                     </div>
-
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div class="glass p-6 rounded-2xl">
-                            <h3 class="font-bold mb-4 flex justify-between items-center dark:text-white">
-                                <span><i class="fas fa-coins text-emerald-500 mr-2"></i>Tren Keuntungan (Profit)</span>
-                                <span id="stat-income-trend" class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-white/10 dark:text-white font-bold uppercase">...</span>
-                            </h3>
+                            <h3 class="font-bold mb-4 dark:text-white">Tren Profit</h3>
                             <div class="h-72 relative"><canvas id="chartIncome"></canvas></div>
                         </div>
-                        
                         <div class="glass p-6 rounded-2xl">
-                            <h3 class="font-bold mb-4 flex justify-between items-center dark:text-white">
-                                <span><i class="fas fa-arrow-trend-down text-red-500 mr-2"></i>Biaya Produksi (HPP)</span>
-                                <span id="stat-cost-trend" class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-white/10 dark:text-white font-bold uppercase">...</span>
-                            </h3>
+                            <h3 class="font-bold mb-4 dark:text-white">Biaya Produksi</h3>
                             <div class="h-72 relative"><canvas id="chartCost"></canvas></div>
-                        </div>
-                    </div>
-
-                    <div class="glass p-6 rounded-2xl">
-                        <h3 class="font-bold text-lg mb-4 dark:text-white">Performa Keuangan per Periode</h3>
-                        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10">
-                            <table class="w-full text-left">
-                                <thead>
-                                    <tr class="dark:text-white">
-                                        <th>Label</th>
-                                        <th class="text-right">Income</th>
-                                        <th class="text-right">Produksi</th>
-                                        <th class="text-right">Profit</th>
-                                        <th class="text-right">Margin</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="graph-summary-body" class="text-sm">
-                                    <!-- Populated by JS -->
-                                </tbody>
-                            </table>
                         </div>
                     </div>
                 </div>
@@ -449,40 +383,24 @@
                         <div class="glass p-6 rounded-2xl md:col-span-2">
                             <div class="flex justify-between items-center mb-4">
                                 <button onclick="changeMonth(-1)" class="w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center dark:text-white"><i class="fas fa-chevron-left"></i></button>
-                                <h3 class="font-bold text-lg dark:text-white" id="cal-month-year">Bulan Tahun</h3>
+                                <h3 class="font-bold dark:text-white" id="cal-month-year">Bulan Tahun</h3>
                                 <button onclick="changeMonth(1)" class="w-8 h-8 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 flex items-center justify-center dark:text-white"><i class="fas fa-chevron-right"></i></button>
                             </div>
-                            <div class="grid grid-cols-7 gap-1 text-center font-semibold text-xs text-slate-500 dark:text-slate-400 mb-2">
-                                <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
-                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-500 mb-2"><div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div></div>
                             <div id="calendar-grid" class="grid grid-cols-7 gap-1 sm:gap-2 auto-rows-fr"></div>
                         </div>
-
                         <div class="glass p-6 rounded-2xl flex flex-col h-[500px]">
-                            <h3 class="font-bold mb-4 border-b border-slate-200 dark:border-white/10 pb-2 dark:text-white">Jadwal Deadline</h3>
+                            <h3 class="font-bold mb-4 border-b border-slate-200 dark:border-white/5 pb-2 dark:text-white">Deadline Terdekat</h3>
                             <div class="flex-1 overflow-y-auto space-y-3 pr-2 custom-scrollbar" id="cal-list"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- PAGE: ADMIN MAINTENANCE -->
+                <!-- PAGE: ADMIN -->
                 <div id="page-admin" class="page-content hidden-page space-y-6 max-w-5xl mx-auto">
                     <div class="glass p-6 rounded-2xl">
-                        <h3 class="font-bold text-xl mb-4 text-red-500"><i class="fas fa-user-shield mr-2"></i>Kelola User Aplikasi</h3>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left">
-                                <thead>
-                                    <tr>
-                                        <th>Username</th>
-                                        <th>Nama Lengkap</th>
-                                        <th>Contact WA</th>
-                                        <th>Total Pesanan</th>
-                                        <th class="text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-user-table"></tbody>
-                            </table>
-                        </div>
+                        <h3 class="font-bold text-xl mb-4 text-red-500">Master Kelola User</h3>
+                        <div class="overflow-x-auto"><table class="w-full text-left"><thead><tr class="dark:text-white"><th>User</th><th>Nama</th><th>WA</th><th>Pesanan</th><th class="text-center">Aksi</th></tr></thead><tbody id="admin-user-table"></tbody></table></div>
                     </div>
                 </div>
             </div>
@@ -491,124 +409,41 @@
 
     <!-- MODALS -->
     <div id="order-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
-        <div class="glass w-full max-w-4xl max-h-[90vh] rounded-2xl p-6 modal-enter relative overflow-hidden flex flex-col shadow-2xl">
-            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-200/50 dark:bg-white/10 flex items-center justify-center hover:text-red-500 transition-colors dark:text-white z-10">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2 id="modal-title" class="text-2xl font-bold mb-6 dark:text-white pr-10">Tambah Pesanan Baru</h2>
-            <form id="order-form" onsubmit="saveOrder(event)" class="overflow-y-auto pr-2 custom-scrollbar flex-1">
+        <div class="glass w-full max-w-4xl max-h-[90vh] rounded-2xl p-6 modal-enter flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modal-title" class="text-2xl font-bold dark:text-white">Tambah Pesanan</h2>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 transition-colors"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            <form id="order-form" onsubmit="saveOrder(event)" class="overflow-y-auto pr-2 custom-scrollbar flex-1 space-y-6">
                 <input type="hidden" id="form-id">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Nama Pemesan</label>
-                        <input type="text" id="form-nama" required class="input-glass w-full px-3 py-2 rounded-lg text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Contact (WA)</label>
-                        <input type="text" id="form-contact" required class="input-glass w-full px-3 py-2 rounded-lg text-sm" oninput="formatPhone(this)">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Tgl Pesan</label>
-                        <input type="date" id="form-tgl" required class="input-glass w-full px-3 py-2 rounded-lg text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Tgl Deadline</label>
-                        <input type="date" id="form-deadline" required class="input-glass w-full px-3 py-2 rounded-lg text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Status</label>
-                        <select id="form-status" class="input-glass w-full px-3 py-2 rounded-lg text-sm cursor-pointer">
-                            <option value="Down Payment">Down Payment</option>
-                            <option value="Payable">Payable</option>
-                            <option value="On Progress">On Progress</option>
-                            <option value="Paid Full">Paid Full</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">DP (IDR)</label>
-                        <input type="text" id="form-dp" value="0" required class="input-glass w-full px-3 py-2 rounded-lg text-sm font-semibold" oninput="formatRupiahInput(this); calcTotals()">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">Nama Pemesan</label><input type="text" id="form-nama" required class="input-glass w-full px-3 py-2 rounded-lg text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">WhatsApp</label><input type="text" id="form-contact" required class="input-glass w-full px-3 py-2 rounded-lg text-sm" oninput="formatPhone(this)"></div>
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">Tgl Pesan</label><input type="date" id="form-tgl" required class="input-glass w-full px-3 py-2 rounded-lg text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">Deadline</label><input type="date" id="form-deadline" required class="input-glass w-full px-3 py-2 rounded-lg text-sm"></div>
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">Status</label><select id="form-status" class="input-glass w-full px-3 py-2 rounded-lg text-sm"><option value="Down Payment">DP</option><option value="Payable">Payable</option><option value="On Progress">Progress</option><option value="Paid Full">Paid</option></select></div>
+                    <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">DP (IDR)</label><input type="text" id="form-dp" value="0" required class="input-glass w-full px-3 py-2 rounded-lg text-sm font-bold" oninput="formatRupiahInput(this); calcTotals()"></div>
+                </div>
+                <div class="bg-slate-50 dark:bg-white/5 p-4 rounded-xl border border-slate-200 dark:border-white/5">
+                    <div class="flex justify-between items-center mb-3"><h4 class="font-bold text-sm uppercase dark:text-white">Item Pesanan</h4><button type="button" onclick="addItemRow()" class="text-xs bg-blue-100 text-blue-600 dark:bg-white/10 dark:text-white px-3 py-1 rounded font-bold">+ Tambah</button></div>
+                    <div class="overflow-x-auto"><table class="w-full"><thead><tr class="dark:text-white"><th>Qty</th><th>HPP</th><th>Harga Jual</th><th></th></tr></thead><tbody id="items-container"></tbody></table></div>
+                    <div class="mt-4 pt-4 border-t border-slate-200 dark:border-white/5 flex flex-col items-end text-sm font-bold">
+                        <div class="flex justify-between w-64"><span class="dark:text-white">Total Income:</span><span id="summary-income" class="text-blue-500">Rp 0</span></div>
+                        <div class="flex justify-between w-64"><span class="dark:text-white">HPP Total:</span><span id="summary-hpp" class="text-red-500">Rp 0</span></div>
+                        <div class="flex justify-between w-64 border-t border-dashed dark:border-white/10 pt-1 mt-1 font-bold"><span class="dark:text-white">Sisa Bayar:</span><span id="summary-sisa">Rp 0</span></div>
                     </div>
                 </div>
-
-                <div class="mb-6 bg-slate-50 dark:bg-white/5 p-4 rounded-xl border border-slate-200 dark:border-white/10">
-                    <div class="flex justify-between items-center mb-3">
-                        <h4 class="font-bold text-sm uppercase dark:text-white"><i class="fas fa-boxes mr-2"></i>Item Pesanan</h4>
-                        <button type="button" onclick="addItemRow()" class="text-xs bg-blue-100 text-blue-600 dark:bg-white/10 dark:text-white px-3 py-1 rounded font-bold hover:shadow-sm">+ Tambah Baris</button>
-                    </div>
-                    <div class="overflow-x-auto rounded-lg">
-                        <table class="w-full min-w-[500px]">
-                            <thead>
-                                <tr class="dark:text-white">
-                                    <th class="!bg-transparent !py-2 w-24">Quantity</th>
-                                    <th class="!bg-transparent !py-2">HPP /Pcs</th>
-                                    <th class="!bg-transparent !py-2">Harga Jual /Pcs</th>
-                                    <th class="!bg-transparent !py-2 w-10"></th>
-                                </tr>
-                            </thead>
-                            <tbody id="items-container"></tbody>
-                        </table>
-                    </div>
-                    <div class="mt-4 pt-4 border-t border-slate-200 dark:border-white/10 flex flex-col items-end text-sm space-y-1">
-                        <div class="flex justify-between w-64"><span class="text-slate-500 dark:text-slate-400">Total Produksi:</span> <span id="summary-hpp" class="font-bold text-red-500">Rp 0</span></div>
-                        <div class="flex justify-between w-64"><span class="text-slate-500 dark:text-slate-400">Total Income:</span> <span id="summary-income" class="font-bold text-blue-500">Rp 0</span></div>
-                        <div class="flex justify-between w-64 border-t border-dashed border-slate-300 dark:border-white/20 pt-1 mt-1">
-                            <span class="text-slate-500 dark:text-white font-bold">Kekurangan:</span> <span id="summary-sisa" class="font-bold">Rp 0</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Keterangan / Catatan Pesanan</label>
-                    <textarea id="form-ket" rows="3" class="input-glass w-full px-3 py-2 rounded-lg text-sm" placeholder="Contoh: Bahan Dry-fit, Kerah V-neck, dll..."></textarea>
-                </div>
-
-                <div class="flex justify-end gap-3 pb-2">
-                    <button type="button" onclick="closeModal()" class="px-6 py-2 rounded-xl text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10 font-semibold transition-all">Batal</button>
-                    <button type="submit" class="btn-glass px-6 py-2 rounded-xl text-blue-600 dark:text-white font-bold flex items-center gap-2 transition-all"><i class="fas fa-save"></i> Simpan Pesanan</button>
-                </div>
+                <div><label class="block text-xs font-bold mb-1 uppercase text-slate-500 dark:text-white">Catatan Tambahan</label><textarea id="form-ket" rows="3" class="input-glass w-full px-3 py-2 rounded-lg text-sm"></textarea></div>
+                <div class="flex justify-end gap-3 pb-2"><button type="button" onclick="closeModal()" class="px-6 py-2 rounded-xl text-slate-500 dark:text-slate-400">Batal</button><button type="submit" class="btn-glass px-6 py-2 rounded-xl text-blue-600 dark:text-white font-bold">Simpan Pesanan</button></div>
             </form>
         </div>
     </div>
 
-    <!-- Modal User Edit -->
-    <div id="user-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[120] hidden flex items-center justify-center p-4">
-        <div class="glass w-full max-md rounded-2xl p-6 modal-enter relative">
-            <button onclick="closeUserModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center hover:text-red-500 dark:text-white">
-                <i class="fas fa-times"></i>
-            </button>
-            <h2 class="text-xl font-bold mb-6 dark:text-white">Edit Data User</h2>
-            <form id="user-edit-form" onsubmit="saveUserEdit(event)">
-                <input type="hidden" id="edit-user-id">
-                <div class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Nama Lengkap</label>
-                        <input type="text" id="edit-user-name" required class="input-glass w-full px-4 py-3 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Username</label>
-                        <input type="text" id="edit-user-username" required class="input-glass w-full px-4 py-3 rounded-xl">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1 uppercase text-slate-500 dark:text-slate-300">Password Baru</label>
-                        <input type="text" id="edit-user-password" required class="input-glass w-full px-4 py-3 rounded-xl">
-                    </div>
-                    <button type="submit" class="btn-glass w-full py-3 rounded-xl font-bold text-blue-600 dark:text-white mt-6">UPDATE USER</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Modal Detail Order -->
     <div id="detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[110] hidden flex items-center justify-center p-4">
         <div class="glass w-full max-w-lg rounded-2xl p-6 modal-enter relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-            <button onclick="document.getElementById('detail-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-red-500">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-            <h2 class="text-xl font-bold mb-4 border-b pb-2 border-slate-200 dark:border-white/10 dark:text-white" id="det-title">Detail Pesanan</h2>
-            <div class="space-y-3 text-sm dark:text-slate-200" id="det-content"></div>
-            <div class="mt-6 flex justify-end">
-                <button onclick="document.getElementById('detail-modal').classList.add('hidden')" class="btn-glass px-4 py-2 rounded-xl font-bold dark:text-white">Tutup</button>
-            </div>
+            <button onclick="document.getElementById('detail-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-xl font-bold mb-4 border-b pb-2 dark:border-white/5 dark:text-white" id="det-title">Detail Pesanan</h2>
+            <div class="space-y-3 text-sm" id="det-content"></div>
         </div>
     </div>
 
@@ -617,8 +452,9 @@
         const MASTER_PASS = 'admin123';
         
         let users = JSON.parse(localStorage.getItem('df_users')) || [];
-        let currentUser = JSON.parse(localStorage.getItem('df_current_user')) || null;
         let orders = JSON.parse(localStorage.getItem('df_orders')) || [];
+        
+        let currentUser = null; 
         
         let currentMonth = new Date().getMonth();
         let currentYear = new Date().getFullYear();
@@ -627,14 +463,14 @@
         window.onload = () => {
             initTheme();
             populateYearFilter();
-            if (currentUser) showMainApp(); else showAuthPage();
+            showAuthPage();
         };
 
         const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
         const formatRp = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(n || 0);
         const parseRp = (s) => parseInt(s.toString().replace(/[^0-9]/g, ''), 10) || 0;
         const formatRupiahInput = (i) => { let v = i.value.replace(/[^0-9]/g, ''); i.value = v ? new Intl.NumberFormat('id-ID').format(v) : '0'; };
-        const formatPhone = (i) => { let v = i.value; if (v.startsWith('0')) v = '+62' + v.substring(1); else if (v.startsWith('62')) v = '+62' + v.substring(2); i.value = v.replace(/[^\+0-9]/g, ''); };
+        const formatPhone = (i) => { let v = i.value; if (v.startsWith('0')) v = '+62' + v.substring(1); i.value = v.replace(/[^\+0-9]/g, ''); };
         const formatDate = (s) => { if(!s) return '-'; const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
         const getStatusClass = (s) => { switch(s) { case 'Down Payment': return 'status-dp'; case 'Payable': return 'status-payable'; case 'On Progress': return 'status-progress'; case 'Paid Full': return 'status-paid'; default: return ''; } };
         const togglePassword = (i, ic) => { const el = document.getElementById(i); const icon = document.getElementById(ic); if (el.type === 'password') { el.type = 'text'; icon.classList.replace('fa-eye-slash', 'fa-eye'); } else { el.type = 'password'; icon.classList.replace('fa-eye', 'fa-eye-slash'); } };
@@ -651,73 +487,80 @@
         };
 
         const toggleAuth = () => { document.getElementById('login-form').classList.toggle('hidden'); document.getElementById('register-form').classList.toggle('hidden'); };
+        
         const handleRegister = (e) => {
             e.preventDefault();
             const n = document.getElementById('reg-name').value;
             const u = document.getElementById('reg-user').value;
             const p = document.getElementById('reg-pass').value;
-            if (u === MASTER_USER || users.find(x => x.username === u)) return alert("Username tidak tersedia.");
+            if (u === MASTER_USER || users.find(x => x.username === u)) return alert("Username sudah digunakan.");
             users.push({ id: generateId(), nama: n, contact: document.getElementById('reg-contact').value, username: u, password: p });
             localStorage.setItem('df_users', JSON.stringify(users));
-            alert("Berhasil! Silahkan login."); toggleAuth();
+            alert("Pendaftaran berhasil. Silahkan login."); toggleAuth();
         };
+
         const handleLogin = (e) => {
             e.preventDefault();
             const u = document.getElementById('login-user').value;
             const p = document.getElementById('login-pass').value;
-            if (u === MASTER_USER && p === MASTER_PASS) { currentUser = { id: 'master', username: 'master', nama: 'Master Admin', role: 'admin' }; }
-            else { const f = users.find(x => x.username === u && x.password === p); if (f) currentUser = { ...f, role: 'user' }; else return alert("Salah!"); }
-            localStorage.setItem('df_current_user', JSON.stringify(currentUser)); showMainApp();
+            if (u === MASTER_USER && p === MASTER_PASS) { currentUser = { id: 'master', nama: 'Master Admin', role: 'admin' }; }
+            else { const f = users.find(x => x.username === u && x.password === p); if (f) currentUser = { ...f, role: 'user' }; else return alert("Username atau Password salah!"); }
+            showMainApp();
         };
-        const logout = () => { currentUser = null; localStorage.removeItem('df_current_user'); location.reload(); };
+
+        const logout = () => { currentUser = null; location.reload(); };
         const showAuthPage = () => { document.getElementById('main-app').classList.add('hidden'); document.getElementById('auth-page').classList.remove('hidden'); };
         const showMainApp = () => {
             document.getElementById('auth-page').classList.add('hidden');
             document.getElementById('main-app').classList.remove('hidden');
             document.getElementById('user-display-name').innerText = currentUser.nama;
             if (currentUser.role === 'admin') document.getElementById('admin-menu').classList.remove('hidden');
-            document.getElementById('user-role-badge').innerText = currentUser.role === 'admin' ? 'Master' : 'Admin Jersey';
+            document.getElementById('user-role-badge').innerText = currentUser.role === 'admin' ? 'Master' : 'Admin';
             nav('dashboard');
-        };
-
-        const populateYearFilter = () => {
-            const s = document.getElementById('filter-year'); const y = new Date().getFullYear();
-            for(let i = y - 3; i <= y + 3; i++) { let o = document.createElement('option'); o.value = i; o.text = i; s.appendChild(o); }
-            s.value = y;
         };
 
         const nav = (id) => {
             document.querySelectorAll('.page-content').forEach(el => el.classList.add('hidden-page'));
             document.getElementById(`page-${id}`).classList.remove('hidden-page');
-            
-            // Reset status menu navigasi ke mode tidak aktif
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-blue-50', 'text-blue-600', 'dark:bg-white/10', 'dark:text-white', 'font-semibold');
-                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                btn.classList.add('text-slate-600', 'dark:text-slate-400');
             });
-            
-            // Menandai menu yang aktif dengan warna yang benar (Biru di Light, Putih di Dark)
-            const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(`nav('${id}')`));
+            const activeBtn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(`nav('${id}')`));
             if (activeBtn) {
-                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                activeBtn.classList.remove('text-slate-600', 'dark:text-slate-400');
                 activeBtn.classList.add('bg-blue-50', 'text-blue-600', 'dark:bg-white/10', 'dark:text-white', 'font-semibold');
             }
-
-            const titles = { dashboard: 'Dashboard', data: 'Data Pemesanan', grafik: 'Analisa Grafik', calendar: 'Kalender', admin: 'Master Maintenance' };
-            document.getElementById('page-title').innerText = titles[id];
+            document.getElementById('page-title').innerText = id.charAt(0).toUpperCase() + id.slice(1);
             document.getElementById('global-back-btn').classList.toggle('hidden', id === 'dashboard');
             refreshAll();
         };
 
+        const populateYearFilter = () => {
+            const s = document.getElementById('filter-year'); const y = new Date().getFullYear();
+            for(let i = y - 2; i <= y + 2; i++) { let o = document.createElement('option'); o.value = i; o.text = i; s.appendChild(o); }
+            s.value = y;
+        };
+
         const getFilteredOrders = () => {
-            let f = orders; if (currentUser.role !== 'admin') f = f.filter(o => o.userId === currentUser.id);
-            const m = document.getElementById('filter-month').value; const y = document.getElementById('filter-year').value;
+            if (!currentUser) return [];
+            let f = orders; 
+            if (currentUser.role !== 'admin') f = f.filter(o => o.userId === currentUser.id);
+            const m = document.getElementById('filter-month').value; 
+            const y = document.getElementById('filter-year').value;
             if (y !== 'all') f = f.filter(o => o.tglPesan.startsWith(y));
             if (m !== 'all') f = f.filter(o => o.tglPesan.split('-')[1] === m);
             return f;
         };
 
-        const refreshAll = () => { const f = getFilteredOrders(); renderDashboard(f); renderTable(); renderCharts(f); renderCalendar(f); if(currentUser.role === 'admin') renderAdmin(); };
+        const refreshAll = () => { 
+            const f = getFilteredOrders(); 
+            renderDashboard(f); 
+            renderTable(); 
+            renderCharts(f); 
+            renderCalendar(f); 
+            if(currentUser && currentUser.role === 'admin') renderAdmin(); 
+        };
 
         const renderDashboard = (data) => {
             let ti = 0, tc = 0; let qm = {}, hm = {};
@@ -731,102 +574,72 @@
             document.getElementById('dash-profit').innerText = formatRp(ti - tc);
 
             const renderTopList = (el, map, key, unit) => {
-                let s = Object.values(map).sort((a,b) => b[key] - a[key]).slice(0,10);
+                let s = Object.values(map).sort((a,b) => b[key] - a[key]).slice(0,5);
                 document.getElementById(el).innerHTML = s.map((x, i) => `
                     <div class="flex justify-between items-center py-1 border-b border-slate-100 dark:border-white/5 last:border-0 dark:text-white">
-                        <span class="truncate w-3/4">${i<3 ? `<i class="fas fa-star medal-${i+1} mr-1"></i>` : `<span class="mr-2 text-slate-400 font-bold">${i+1}.</span>`}${x.n}</span>
+                        <span class="truncate w-3/4"><span class="mr-2 text-slate-500 font-bold">${i+1}.</span>${x.n}</span>
                         <span class="font-bold text-blue-500 text-xs">${unit === 'Rp' ? formatRp(x[key]) : x[key] + ' ' + unit}</span>
-                    </div>`).join('') || '<p class="text-slate-400">Belum ada data</p>';
+                    </div>`).join('') || '<p class="text-xs text-slate-500">Belum ada data</p>';
             };
             renderTopList('top-qty-list', qm, 'q', 'pcs');
             renderTopList('top-cost-list', hm, 'c', 'Rp');
 
             const dashTable = document.getElementById('dash-order-list');
-            const statusPriority = { 'Down Payment': 0, 'Payable': 1, 'On Progress': 2, 'Paid Full': 3 };
-            let sortedDashData = [...data].sort((a, b) => statusPriority[a.status] - statusPriority[b.status]);
-            
-            dashTable.innerHTML = sortedDashData.length === 0 ? '<tr><td colspan="7" class="text-center py-4 text-slate-400">Belum ada data</td></tr>' : sortedDashData.map(o => {
-                let qtyTotal = (o.items || []).reduce((s, i) => s + parseInt(i.q||0), 0);
+            dashTable.innerHTML = data.slice(-5).reverse().map(o => {
                 let sisa = o.totalJual - o.dp;
                 let profit = o.totalJual - o.totalHpp;
-                return `
-                    <tr class="dark:hover:bg-white/5 transition-colors cursor-pointer" onclick="showDetail('${o.id}')">
-                        <td class="font-bold">${o.nama}</td>
-                        <td class="text-center">${qtyTotal} pcs</td>
-                        <td class="text-right text-xs">${formatRp(o.dp)}</td>
-                        <td class="text-right text-xs text-red-400">${formatRp(o.totalHpp)}</td>
-                        <td class="text-right text-xs ${sisa > 0 ? 'text-orange-400 font-bold' : ''}">${sisa > 0 ? formatRp(sisa) : '-'}</td>
-                        <td class="text-right text-xs text-emerald-400 font-bold">${formatRp(profit)}</td>
-                        <td class="text-center">
-                            <span class="${getStatusClass(o.status)} px-2 py-0.5 rounded-full text-[10px] font-bold">${o.status}</span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+                return `<tr class="dark:hover:bg-white/5 transition-colors cursor-pointer" onclick="showDetail('${o.id}')">
+                    <td class="dark:text-white">${o.nama}</td>
+                    <td class="text-center font-semibold dark:text-white">${(o.items||[]).reduce((s,i)=>s+parseInt(i.q||0),0)}</td>
+                    <td class="text-right text-xs font-bold text-blue-600 dark:text-blue-400">${formatRp(o.dp)}</td>
+                    <td class="text-right text-xs font-bold ${sisa > 0 ? 'text-red-500' : 'text-slate-400'}">${sisa > 0 ? formatRp(sisa) : '-'}</td>
+                    <td class="text-right text-xs text-emerald-600 dark:text-emerald-400 font-bold">${formatRp(profit)}</td>
+                    <td class="text-center"><span class="${getStatusClass(o.status)} px-2 py-0.5 rounded-full text-[10px] font-bold">${o.status}</span></td>
+                </tr>`
+            }).join('') || '<tr><td colspan="6" class="text-center py-4 text-xs">Belum ada pesanan</td></tr>';
 
             const isDark = document.body.classList.contains('dark');
-            let labels = [], inD = [], outD = [];
-            const fm = document.getElementById('filter-month').value;
-            if(fm === 'all') {
-                labels = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-                inD = new Array(12).fill(0); outD = new Array(12).fill(0);
-                data.forEach(o => { let m = parseInt(o.tglPesan.split('-')[1]) - 1; inD[m] += o.totalJual; outD[m] += o.totalHpp; });
-            } else {
-                for(let i=1; i<=31; i++) labels.push(i.toString());
-                inD = new Array(31).fill(0); outD = new Array(31).fill(0);
-                data.forEach(o => { let d = parseInt(o.tglPesan.split('-')[2]) - 1; inD[d] += o.totalJual; outD[d] += o.totalHpp; });
-            }
+            const clr = isDark ? '#94a3b8' : '#475569';
+            const f = document.getElementById('filter-month').value;
+            let labels = f === 'all' ? ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'] : Array.from({length:31}, (_,i)=> (i+1).toString());
+            let inD = new Array(labels.length).fill(0), outD = new Array(labels.length).fill(0);
+            data.forEach(o => { let i = f==='all' ? parseInt(o.tglPesan.split('-')[1])-1 : parseInt(o.tglPesan.split('-')[2])-1; if(i<labels.length) { inD[i]+=o.totalJual; outD[i]+=o.totalHpp; } });
 
             if(dashChartInst) dashChartInst.destroy();
-            dashChartInst = new Chart(document.getElementById('dashChart').getContext('2d'), {
-                type: 'bar',
-                data: { labels, datasets: [
-                    { label: 'Income', data: inD, backgroundColor: 'rgba(59, 130, 246, 0.7)', borderRadius: 4, order: 2 },
-                    { label: 'Trend', data: inD, type: 'line', borderColor: '#3b82f6', tension: 0.4, borderWidth: 2, pointRadius: 0, order: 1 },
-                    { label: 'Cost', data: outD, backgroundColor: 'rgba(239, 68, 68, 0.7)', borderRadius: 4, order: 3 }
-                ]},
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: {
-                    y: { ticks: { color: isDark?'#eee':'#475569' }, grid: { color: isDark?'#333':'#e2e8f0' } },
-                    x: { ticks: { color: isDark?'#eee':'#475569' }, grid: { display: false } }
-                }}
-            });
+            dashChartInst = new Chart(document.getElementById('dashChart').getContext('2d'), { type: 'bar', data: { labels, datasets: [{ label: 'Income', data: inD, backgroundColor: '#3b82f6', borderRadius: 4 }, { label: 'HPP', data: outD, backgroundColor: '#ef4444', borderRadius: 4 }]}, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: clr }, grid: { color: isDark?'#333':'#e2e8f0' } }, x: { ticks: { color: clr }, grid: { display: false } } }}});
         };
 
         const renderTable = () => {
-            const tb = document.getElementById('table-body'); const e = document.getElementById('table-empty');
-            let d = getFilteredOrders(); const s = document.getElementById('search-data').value.toLowerCase();
-            if(s) d = d.filter(x => x.nama.toLowerCase().includes(s));
-            const so = { 'Down Payment': 1, 'Payable': 2, 'On Progress': 3, 'Paid Full': 4 };
-            d.sort((a, b) => so[a.status] - so[b.status]);
+            const tb = document.getElementById('table-body'); const empty = document.getElementById('table-empty');
+            let d = getFilteredOrders(); const search = document.getElementById('search-data').value.toLowerCase();
+            if(search) d = d.filter(x => x.nama.toLowerCase().includes(search));
             tb.innerHTML = '';
-            if(d.length === 0) e.classList.remove('hidden'); else {
-                e.classList.add('hidden');
+            if(d.length === 0) empty.classList.remove('hidden'); else {
+                empty.classList.add('hidden');
                 d.forEach((o, i) => {
                     let tr = document.createElement('tr'); tr.className = "cursor-pointer transition-colors";
-                    tr.onclick = (ev) => { if(!['INPUT','SELECT','BUTTON','I'].includes(ev.target.tagName)) showDetail(o.id); };
-                    let prf = o.totalJual - o.totalHpp;
+                    tr.onclick = (e) => { if(!['INPUT','SELECT','BUTTON','I'].includes(e.target.tagName)) showDetail(o.id); };
+                    let profitVal = o.totalJual - o.totalHpp;
                     tr.innerHTML = `
-                        <td class="text-center" onclick="event.stopPropagation()"><input type="checkbox" value="${o.id}" class="row-check rounded text-blue-500"></td>
-                        <td>${i+1}</td>
+                        <td class="text-center" onclick="event.stopPropagation()"><input type="checkbox" value="${o.id}" class="row-check"></td>
+                        <td class="dark:text-white">${i+1}</td>
                         <td onclick="event.stopPropagation()">
-                            <select onchange="updateStatus('${o.id}', this.value)" class="${getStatusClass(o.status)} text-[10px] font-bold px-2 py-1 rounded-full outline-none cursor-pointer">
+                            <select onchange="updateStatus('${o.id}', this.value)" class="${getStatusClass(o.status)} text-[10px] font-bold px-2 py-1 rounded-full border-none focus:ring-2 focus:ring-blue-500 dark:bg-darkSurface">
                                 <option value="Down Payment" ${o.status==='Down Payment'?'selected':''}>DP</option>
                                 <option value="Payable" ${o.status==='Payable'?'selected':''}>Payable</option>
                                 <option value="On Progress" ${o.status==='On Progress'?'selected':''}>Progress</option>
                                 <option value="Paid Full" ${o.status==='Paid Full'?'selected':''}>Paid</option>
                             </select>
                         </td>
-                        <td class="text-xs">${formatDate(o.deadline)}</td>
-                        <td class="font-bold">${o.nama}</td>
-                        <td class="text-right text-xs">${formatRp(o.dp)}</td>
-                        <td class="text-right text-red-400 text-xs">${formatRp(o.totalHpp)}</td>
-                        <td class="text-right text-blue-400 font-bold">${formatRp(o.totalJual)}</td>
-                        <td class="text-right text-emerald-400 font-bold">${formatRp(prf)}</td>
+                        <td class="text-xs dark:text-white">${formatDate(o.deadline)}</td>
+                        <td class="font-bold dark:text-white">${o.nama}</td>
+                        <td class="text-right font-bold text-blue-600 dark:text-blue-400 text-xs">${formatRp(o.totalJual)}</td>
+                        <td class="text-right text-emerald-600 dark:text-emerald-400 text-xs font-bold">${formatRp(profitVal)}</td>
                         <td class="text-center" onclick="event.stopPropagation()">
-                            <div class="flex items-center justify-center gap-1">
-                                <button onclick="editOrder('${o.id}')" title="Edit" class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 dark:bg-white/10 dark:text-white flex items-center justify-center transition-all hover:scale-110"><i class="fas fa-edit text-xs"></i></button>
-                                <button onclick="duplicateOrder('${o.id}')" title="Duplicate" class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-white flex items-center justify-center transition-all hover:scale-110"><i class="fas fa-copy text-xs"></i></button>
-                                <button onclick="deleteOrder('${o.id}')" title="Delete" class="w-7 h-7 rounded-lg bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-400 flex items-center justify-center transition-all hover:scale-110"><i class="fas fa-trash text-xs"></i></button>
+                            <div class="flex justify-center gap-1">
+                                <button onclick="editOrder('${o.id}')" class="w-7 h-7 bg-blue-50 dark:bg-white/5 dark:text-white flex items-center justify-center rounded hover:scale-110"><i class="fas fa-edit text-[10px]"></i></button>
+                                <button onclick="duplicateOrder('${o.id}')" class="w-7 h-7 bg-slate-100 dark:bg-white/5 dark:text-white flex items-center justify-center rounded hover:scale-110"><i class="fas fa-copy text-[10px]"></i></button>
+                                <button onclick="deleteOrder('${o.id}')" class="w-7 h-7 bg-red-50 text-red-500 dark:bg-white/5 flex items-center justify-center rounded hover:scale-110"><i class="fas fa-trash text-[10px]"></i></button>
                             </div>
                         </td>`;
                     tb.appendChild(tr);
@@ -836,202 +649,96 @@
 
         const updateStatus = (id, s) => { let idx = orders.findIndex(x => x.id === id); if(idx > -1) { orders[idx].status = s; localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
         const toggleAllChecks = (s) => document.querySelectorAll('.row-check').forEach(c => c.checked = s.checked);
-        const bulkDelete = () => {
-            const chk = Array.from(document.querySelectorAll('.row-check:checked')).map(x => x.value);
-            if(chk.length && confirm(`Hapus ${chk.length} data?`)) { orders = orders.filter(x => !chk.includes(x.id)); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); }
-        };
-        const deleteOrder = (id) => { if(confirm("Hapus data?")) { orders = orders.filter(x => x.id !== id); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
-        const duplicateOrder = (id) => { const original = orders.find(o => o.id === id); if (original) { const dup = JSON.parse(JSON.stringify(original)); dup.id = generateId(); dup.nama = dup.nama + " (Duplikat)"; orders.push(dup); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
+        const bulkDelete = () => { const chk = Array.from(document.querySelectorAll('.row-check:checked')).map(x => x.value); if(chk.length && confirm(`Hapus ${chk.length} data terpilih?`)) { orders = orders.filter(x => !chk.includes(x.id)); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
+        const deleteOrder = (id) => { if(confirm("Hapus data ini?")) { orders = orders.filter(x => x.id !== id); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
+        const duplicateOrder = (id) => { const original = orders.find(o => o.id === id); if (original) { const dup = JSON.parse(JSON.stringify(original)); dup.id = generateId(); dup.nama = dup.nama + " (Copy)"; orders.push(dup); localStorage.setItem('df_orders', JSON.stringify(orders)); refreshAll(); } };
 
         const showDetail = (id) => {
             const o = orders.find(x => x.id === id); if(!o) return;
             const items = o.items || [];
-            document.getElementById('det-content').innerHTML = `
-                <div class="grid grid-cols-2 gap-2 mb-4 bg-slate-50 dark:bg-white/5 p-3 rounded-xl">
-                    <div class="text-slate-500">Pemesan:</div><div class="font-bold">${o.nama}</div>
-                    <div class="text-slate-500">WhatsApp:</div><div class="text-blue-500 font-semibold">${o.contact || '-'}</div>
-                    <div class="text-slate-500">Tgl Pesan:</div><div class="dark:text-slate-300">${formatDate(o.tglPesan)}</div>
-                    <div class="text-slate-500">Deadline:</div><div class="text-red-500 font-bold">${formatDate(o.deadline)}</div>
-                    <div class="text-slate-500">Status:</div><div><span class="${getStatusClass(o.status)} px-2 py-0.5 rounded text-[10px] font-bold">${o.status}</span></div>
-                </div>
-                <div class="bg-white/50 dark:bg-white/5 p-3 rounded-xl mb-4 border dark:border-white/10">
-                    <h4 class="font-bold text-xs uppercase mb-2 text-slate-400 flex items-center"><i class="fas fa-box-open mr-2"></i>Daftar Item</h4>
-                    <div class="space-y-2">
-                        ${items.map(i => `
-                            <div class="flex justify-between items-center border-b border-dashed dark:border-white/10 pb-1">
-                                <div class="flex flex-col">
-                                    <span class="font-bold">${i.q || 0} pcs</span>
-                                    <span class="text-[10px] text-slate-400">HPP: ${formatRp(i.h)} / Jual: ${formatRp(i.j)}</span>
-                                </div>
-                                <span class="font-bold text-blue-500">${formatRp((i.q||0) * (i.j||0))}</span>
-                            </div>`).join('')}
-                    </div>
-                </div>
-                <div class="flex flex-col items-end space-y-1 bg-blue-50/50 dark:bg-white/5 p-4 rounded-xl border dark:border-white/10">
-                    <div class="flex justify-between w-full"><span>Biaya Produksi (HPP):</span><span class="text-red-500 font-semibold">${formatRp(o.totalHpp)}</span></div>
-                    <div class="flex justify-between w-full font-bold"><span>Total Income:</span><span class="text-blue-600 dark:text-white">${formatRp(o.totalJual)}</span></div>
-                    <div class="flex justify-between w-full"><span>DP Terbayar:</span><span class="text-emerald-500 font-semibold">${formatRp(o.dp)}</span></div>
-                    <div class="flex justify-between w-full border-t dark:border-white/10 pt-2 mt-1">
-                        <span class="font-bold">Sisa Pembayaran:</span>
-                        <span class="text-lg font-bold ${o.totalJual - o.dp > 0 ? 'text-orange-500' : 'text-emerald-500'}">
-                            ${formatRp(o.totalJual - o.dp)}
-                        </span>
-                    </div>
-                </div>
-                <div class="mt-4">
-                    <p class="text-slate-500 text-xs mb-1 uppercase font-bold tracking-wider dark:text-slate-400">Catatan Tambahan:</p>
-                    <div class="bg-slate-100 dark:bg-white/5 p-3 rounded-xl italic whitespace-pre-wrap dark:text-slate-200 border border-slate-200 dark:border-white/10">
-                        ${o.keterangan || 'Tidak ada catatan.'}
-                    </div>
-                </div>`;
+            document.getElementById('det-content').innerHTML = `<div class="grid grid-cols-2 gap-2 mb-4 bg-slate-50 dark:bg-white/5 p-3 rounded-xl"><div class="text-slate-500 dark:text-white">Pemesan:</div><div class="font-bold dark:text-slate-300">${o.nama}</div><div class="text-slate-500 dark:text-white">WA:</div><div class="text-blue-500">${o.contact || '-'}</div><div class="text-slate-500 dark:text-white">Deadline:</div><div class="text-red-500 font-bold">${formatDate(o.deadline)}</div><div class="text-slate-500 dark:text-white">Status:</div><div><span class="${getStatusClass(o.status)} px-2 py-0.5 rounded text-[10px] font-bold">${o.status}</span></div></div><div class="bg-white/50 dark:bg-white/5 p-3 rounded-xl mb-4 border dark:border-white/10"><h4 class="font-bold text-xs uppercase mb-2 text-slate-400 dark:text-white">Daftar Item</h4><div class="space-y-2">${items.map(i => `<div class="flex justify-between items-center border-b border-dashed dark:border-white/10 pb-1"><div class="flex flex-col"><span class="font-bold dark:text-slate-300">${i.q || 0} pcs</span><span class="text-[10px] text-slate-500 dark:text-slate-400">HPP: ${formatRp(i.h)}</span></div><span class="font-bold text-blue-500">${formatRp((i.q||0) * (i.j||0))}</span></div>`).join('')}</div></div><div class="flex flex-col items-end space-y-1 bg-blue-50/50 dark:bg-white/5 p-4 rounded-xl border dark:border-white/10"><div class="flex justify-between w-full font-bold"><span class="dark:text-white">HPP Total:</span><span class="text-red-500">${formatRp(o.totalHpp)}</span></div><div class="flex justify-between w-full font-bold"><span class="dark:text-white">Total Income:</span><span class="text-blue-600 dark:text-blue-400">${formatRp(o.totalJual)}</span></div><div class="flex justify-between w-full border-t dark:border-white/10 pt-2 mt-1 font-bold"><span class="dark:text-white">Profit:</span><span class="text-emerald-500">${formatRp(o.totalJual-o.totalHpp)}</span></div></div>`;
             document.getElementById('detail-modal').classList.remove('hidden');
         };
 
-        const exportExcel = () => {
-            const d = getFilteredOrders().map(o => ({ 'Nama': o.nama, 'Tgl': o.tglPesan, 'Status': o.status, 'HPP': o.totalHpp, 'Income': o.totalJual, 'Profit': o.totalJual - o.totalHpp }));
-            const ws = XLSX.utils.json_to_sheet(d); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "JerseyData"); XLSX.writeFile(wb, "DataFinance.xlsx");
-        };
+        const exportExcel = () => { const d = getFilteredOrders().map(o => ({ 'Nama': o.nama, 'Tgl': o.tglPesan, 'Status': o.status, 'HPP': o.totalHpp, 'Income': o.totalJual, 'Profit': o.totalJual - o.totalHpp })); const ws = XLSX.utils.json_to_sheet(d); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "JerseyData"); XLSX.writeFile(wb, "DataFinance.xlsx"); };
 
-        const openModal = () => {
-            document.getElementById('order-form').reset(); document.getElementById('form-id').value = '';
-            document.getElementById('items-container').innerHTML = ''; document.getElementById('modal-title').innerText = "Tambah Pesanan Baru";
-            addItemRow(); const t = new Date().toISOString().split('T')[0];
-            document.getElementById('form-tgl').value = t; document.getElementById('form-deadline').value = t;
-            calcTotals(); document.getElementById('order-modal').classList.remove('hidden');
-        };
+        const openModal = () => { document.getElementById('order-form').reset(); document.getElementById('form-id').value = ''; document.getElementById('items-container').innerHTML = ''; document.getElementById('modal-title').innerText = "Tambah Pesanan"; addItemRow(); const t = new Date().toISOString().split('T')[0]; document.getElementById('form-tgl').value = t; document.getElementById('form-deadline').value = t; calcTotals(); document.getElementById('order-modal').classList.remove('hidden'); };
         const closeModal = () => document.getElementById('order-modal').classList.add('hidden');
-        const addItemRow = (q = '', h = '', j = '') => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td class="p-1"><input type="number" min="1" class="item-qty input-glass w-full px-2 py-2 rounded text-sm text-center" value="${q}" oninput="calcTotals()" required></td>
-                <td class="p-1"><input type="text" class="item-hpp input-glass w-full px-2 py-2 rounded text-sm text-right" value="${h?formatRp(h).replace('Rp','').trim():''}" oninput="formatRupiahInput(this); calcTotals()" required></td>
-                <td class="p-1"><input type="text" class="item-jual input-glass w-full px-2 py-2 rounded text-sm text-right" value="${j?formatRp(j).replace('Rp','').trim():''}" oninput="formatRupiahInput(this); calcTotals()" required></td>
-                <td class="p-1 text-center"><button type="button" onclick="this.closest('tr').remove(); calcTotals()" class="text-red-500 hover:scale-125 transition-transform"><i class="fas fa-trash"></i></button></td>`;
-            document.getElementById('items-container').appendChild(tr);
-        };
-        const calcTotals = () => {
-            let th = 0, tj = 0;
-            document.querySelectorAll('#items-container tr').forEach(r => {
-                const q = parseInt(r.querySelector('.item-qty').value) || 0;
-                const h = parseRp(r.querySelector('.item-hpp').value);
-                const j = parseRp(r.querySelector('.item-jual').value);
-                th += (q * h); tj += (q * j);
-            });
-            const dp = parseRp(document.getElementById('form-dp').value);
-            document.getElementById('summary-hpp').innerText = formatRp(th);
-            document.getElementById('summary-income').innerText = formatRp(tj);
-            document.getElementById('summary-sisa').innerText = formatRp(tj - dp);
-        };
+        const addItemRow = (q = '', h = '', j = '') => { const tr = document.createElement('tr'); tr.innerHTML = `<td class="p-1"><input type="number" min="1" class="item-qty input-glass w-full px-2 py-2 rounded text-sm text-center" value="${q}" oninput="calcTotals()" required></td><td class="p-1"><input type="text" class="item-hpp input-glass w-full px-2 py-2 rounded text-sm text-right" value="${h?formatRp(h).replace('Rp','').trim():''}" oninput="formatRupiahInput(this); calcTotals()" required></td><td class="p-1"><input type="text" class="item-jual input-glass w-full px-2 py-2 rounded text-sm text-right" value="${j?formatRp(j).replace('Rp','').trim():''}" oninput="formatRupiahInput(this); calcTotals()" required></td><td class="p-1 text-center"><button type="button" onclick="this.closest('tr').remove(); calcTotals()" class="text-red-500"><i class="fas fa-trash"></i></button></td>`; document.getElementById('items-container').appendChild(tr); };
+        const calcTotals = () => { let th = 0, tj = 0; document.querySelectorAll('#items-container tr').forEach(r => { const q = parseInt(r.querySelector('.item-qty').value) || 0; const h = parseRp(r.querySelector('.item-hpp').value); const j = parseRp(r.querySelector('.item-jual').value); th += (q * h); tj += (q * j); }); const dp = parseRp(document.getElementById('form-dp').value); document.getElementById('summary-hpp').innerText = formatRp(th); document.getElementById('summary-income').innerText = formatRp(tj); document.getElementById('summary-sisa').innerText = formatRp(tj - dp); };
 
-        const saveOrder = (e) => {
-            e.preventDefault(); const id = document.getElementById('form-id').value || generateId();
-            let items = [], th = 0, tj = 0;
-            document.querySelectorAll('#items-container tr').forEach(r => {
-                const q = parseInt(r.querySelector('.item-qty').value) || 0;
-                const h = parseRp(r.querySelector('.item-hpp').value);
-                const j = parseRp(r.querySelector('.item-jual').value);
-                if(q > 0) { items.push({ q, h, j }); th += (q * h); tj += (q * j); }
-            });
-            const newO = { id, userId: currentUser.id, nama: document.getElementById('form-nama').value, contact: document.getElementById('form-contact').value, tglPesan: document.getElementById('form-tgl').value, deadline: document.getElementById('form-deadline').value, status: document.getElementById('form-status').value, dp: parseRp(document.getElementById('form-dp').value), keterangan: document.getElementById('form-ket').value, items, totalHpp: th, totalJual: tj };
-            const idx = orders.findIndex(x => x.id === id); if (idx > -1) orders[idx] = newO; else orders.push(newO);
-            localStorage.setItem('df_orders', JSON.stringify(orders)); closeModal(); refreshAll();
-        };
+        const saveOrder = (e) => { e.preventDefault(); const id = document.getElementById('form-id').value || generateId(); let items = [], th = 0, tj = 0; document.querySelectorAll('#items-container tr').forEach(r => { const q = parseInt(r.querySelector('.item-qty').value) || 0; const h = parseRp(r.querySelector('.item-hpp').value); const j = parseRp(r.querySelector('.item-jual').value); if(q > 0) { items.push({ q, h, j }); th += (q * h); tj += (q * j); } }); const newO = { id, userId: currentUser.id, nama: document.getElementById('form-nama').value, contact: document.getElementById('form-contact').value, tglPesan: document.getElementById('form-tgl').value, deadline: document.getElementById('form-deadline').value, status: document.getElementById('form-status').value, dp: parseRp(document.getElementById('form-dp').value), keterangan: document.getElementById('form-ket').value, items, totalHpp: th, totalJual: tj }; const idx = orders.findIndex(x => x.id === id); if (idx > -1) orders[idx] = newO; else orders.push(newO); localStorage.setItem('df_orders', JSON.stringify(orders)); closeModal(); refreshAll(); };
 
-        const editOrder = (id) => {
-            const o = orders.find(x => x.id === id); if(!o) return;
-            document.getElementById('form-id').value = o.id; document.getElementById('form-nama').value = o.nama;
-            document.getElementById('form-contact').value = o.contact; document.getElementById('form-tgl').value = o.tglPesan;
-            document.getElementById('form-deadline').value = o.deadline; document.getElementById('form-status').value = o.status;
-            document.getElementById('form-dp').value = formatRp(o.dp).replace('Rp', '').trim(); document.getElementById('form-ket').value = o.keterangan;
-            const c = document.getElementById('items-container'); c.innerHTML = ''; (o.items || []).forEach(i => addItemRow(i.q, i.h, i.j));
-            document.getElementById('modal-title').innerText = "Edit Pesanan"; calcTotals(); document.getElementById('order-modal').classList.remove('hidden');
-        };
+        const editOrder = (id) => { const o = orders.find(x => x.id === id); if(!o) return; document.getElementById('form-id').value = o.id; document.getElementById('form-nama').value = o.nama; document.getElementById('form-contact').value = o.contact; document.getElementById('form-tgl').value = o.tglPesan; document.getElementById('form-deadline').value = o.deadline; document.getElementById('form-status').value = o.status; document.getElementById('form-dp').value = formatRp(o.dp).replace('Rp', '').trim(); document.getElementById('form-ket').value = o.keterangan; const c = document.getElementById('items-container'); c.innerHTML = ''; (o.items || []).forEach(i => addItemRow(i.q, i.h, i.j)); document.getElementById('modal-title').innerText = "Edit Pesanan"; calcTotals(); document.getElementById('order-modal').classList.remove('hidden'); };
 
         const renderCharts = (data) => {
-            const isDark = document.body.classList.contains('dark');
-            const clr = isDark ? '#eee' : '#475569';
-            const f = document.getElementById('filter-month').value; 
-            let l = [], profD = [], oD = [], inD = [];
-
-            if(f === 'all') { 
-                l = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; 
-                inD = new Array(12).fill(0); oD = new Array(12).fill(0); profD = new Array(12).fill(0);
-                data.forEach(o => { let m = parseInt(o.tglPesan.split('-')[1]) - 1; inD[m] += o.totalJual; oD[m] += o.totalHpp; profD[m] += (o.totalJual - o.totalHpp); }); 
-            } else { 
-                let n = new Date(currentYear, parseInt(f), 0).getDate(); 
-                for(let i=1; i<=n; i++) l.push(i.toString()); 
-                inD = new Array(n).fill(0); oD = new Array(n).fill(0); profD = new Array(n).fill(0);
-                data.forEach(o => { let d = parseInt(o.tglPesan.split('-')[2]) - 1; inD[d] += o.totalJual; oD[d] += o.totalHpp; profD[d] += (o.totalJual - o.totalHpp); }); 
-            }
+            const isDark = document.body.classList.contains('dark'); const clr = isDark ? '#94a3b8' : '#475569';
+            const f = document.getElementById('filter-month').value; let l = [], profD = [], oD = [], inD = [];
+            if(f === 'all') { l = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']; inD = new Array(12).fill(0); oD = new Array(12).fill(0); profD = new Array(12).fill(0); data.forEach(o => { let m = parseInt(o.tglPesan.split('-')[1]) - 1; if(m >= 0 && m < 12) { inD[m] += o.totalJual; oD[m] += o.totalHpp; profD[m] += (o.totalJual - o.totalHpp); } }); }
+            else { let n = new Date(currentYear, parseInt(f), 0).getDate(); for(let i=1; i<=n; i++) l.push(i.toString()); inD = new Array(n).fill(0); oD = new Array(n).fill(0); profD = new Array(n).fill(0); data.forEach(o => { let d = parseInt(o.tglPesan.split('-')[2]) - 1; if(d >= 0 && d < n) { inD[d] += o.totalJual; oD[d] += o.totalHpp; profD[d] += (o.totalJual - o.totalHpp); } }); }
             
-            const totalIn = inD.reduce((a,b)=>a+b,0), totalOut = oD.reduce((a,b)=>a+b,0), totalProf = profD.reduce((a,b)=>a+b,0);
-            const count = data.length || 1, margin = totalIn > 0 ? (totalProf / totalIn) * 100 : 0;
-            document.getElementById('avg-profit-val').innerText = formatRp(totalProf);
-
-            let advice = totalProf > 0 ? `Keuntungan total periode ini adalah ${formatRp(totalProf)}. ` : "Waspada! Margin profit periode ini negatif.";
-            if (margin > 20) advice += "Efisiensi produksi sangat baik.";
-            document.getElementById('grafik-advice-text').innerText = advice;
-
-            const mid = Math.floor(profD.length / 2), firstHalf = profD.slice(0, mid).reduce((a,b)=>a+b,0), secondHalf = profD.slice(mid).reduce((a,b)=>a+b,0);
-            const trendEl = document.getElementById('stat-income-trend');
-            if (secondHalf >= firstHalf) { trendEl.innerText = "Meningkat"; trendEl.className = "text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-500 font-bold uppercase"; }
-            else { trendEl.innerText = "Menurun"; trendEl.className = "text-xs px-2 py-1 rounded bg-red-500/10 text-red-500 font-bold uppercase"; }
-
+            const totalProf = profD.reduce((a,b)=>a+b,0);
+            const avgProfitEl = document.getElementById('avg-profit-val');
+            if(avgProfitEl) avgProfitEl.innerText = formatRp(totalProf);
+            
+            const adviceEl = document.getElementById('grafik-advice-text');
+            if(adviceEl) adviceEl.innerText = totalProf > 0 ? `Keuntungan periode ini: ${formatRp(totalProf)}.` : "Waspada kerugian operasional atau belum ada data.";
+            
             const opt = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { ticks: { color: clr, callback: v => 'Rp ' + (v/1000).toFixed(0) + 'k' }, grid: { color: isDark?'#333':'#e2e8f0' } }, x: { ticks: { color: clr }, grid: { display: false } } } };
             
             if(incomeChartInst) incomeChartInst.destroy(); 
-            incomeChartInst = new Chart(document.getElementById('chartIncome').getContext('2d'), { 
-                type: 'line', 
-                data: { labels: l, datasets: [{ data: profD, borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4, borderWidth: 3 }] }, 
-                options: opt 
-            });
+            const ctxInc = document.getElementById('chartIncome');
+            if(ctxInc) incomeChartInst = new Chart(ctxInc.getContext('2d'), { type: 'line', data: { labels: l, datasets: [{ data: profD, borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.1)', fill: true, tension: 0.4, borderWidth: 3 }]}, options: opt });
             
             if(costChartInst) costChartInst.destroy(); 
-            costChartInst = new Chart(document.getElementById('chartCost').getContext('2d'), { 
-                type: 'bar', 
-                data: { labels: l, datasets: [{ data: oD, backgroundColor: 'rgba(239, 68, 68, 0.7)', borderRadius: 4 }] }, 
-                options: opt 
+            const ctxCost = document.getElementById('chartCost');
+            if(ctxCost) costChartInst = new Chart(ctxCost.getContext('2d'), { type: 'bar', data: { labels: l, datasets: [{ data: oD, backgroundColor: 'rgba(239, 68, 68, 0.7)', borderRadius: 4 }]}, options: opt });
+        };
+
+        const changeMonth = (dir) => { currentMonth += dir; if(currentMonth > 11) { currentMonth = 0; currentYear++; } if(currentMonth < 0) { currentMonth = 11; currentYear--; } renderCalendar(getFilteredOrders()); };
+        
+        const renderCalendar = (data) => {
+            const grid = document.getElementById('calendar-grid'); if(!grid) return;
+            grid.innerHTML = '';
+            const monthYearEl = document.getElementById('cal-month-year');
+            if(monthYearEl) monthYearEl.innerText = `${new Date(currentYear, currentMonth).toLocaleString('id-ID', { month: 'long', year: 'numeric' })}`;
+            
+            const n = new Date(currentYear, currentMonth + 1, 0).getDate(); 
+            const s = new Date(currentYear, currentMonth, 1).getDay();
+            // Start week from Monday (1). Sunday is 0.
+            const offset = (s === 0 ? 6 : s - 1);
+            for(let i = 0; i < offset; i++) grid.innerHTML += `<div class="p-2 opacity-0"></div>`;
+            
+            const map = {}; 
+            data.forEach(o => { 
+                if(!o.deadline) return; 
+                const parts = o.deadline.split('-');
+                const y = parseInt(parts[0]), m = parseInt(parts[1]), d = parseInt(parts[2]);
+                if(y === currentYear && (m-1) === currentMonth) { if(!map[d]) map[d] = []; map[d].push(o); } 
             });
 
-            const sumBody = document.getElementById('graph-summary-body');
-            sumBody.innerHTML = '';
-            if (f === 'all') {
-                for(let i=0; i<12; i++) {
-                    if (inD[i] > 0 || oD[i] > 0) {
-                        const mrg = inD[i] > 0 ? ((profD[i]/inD[i])*100).toFixed(1) : 0;
-                        sumBody.innerHTML += `<tr class="border-b dark:border-white/5"><td class="py-2">${l[i]}</td><td class="text-right">${formatRp(inD[i])}</td><td class="text-right text-red-400">${formatRp(oD[i])}</td><td class="text-right font-bold text-emerald-400">${formatRp(profD[i])}</td><td class="text-right">${mrg}%</td></tr>`;
-                    }
-                }
-            } else {
-                sumBody.innerHTML = `<tr><td class="py-2">Total Periode</td><td class="text-right font-bold">${formatRp(totalIn)}</td><td class="text-right text-red-400 font-bold">${formatRp(totalOut)}</td><td class="text-right font-bold text-emerald-400">${formatRp(totalProf)}</td><td class="text-right font-bold">${margin.toFixed(1)}%</td></tr>`;
+            for(let i = 1; i <= n; i++) {
+                grid.innerHTML += `<div class="border border-slate-200 dark:border-white/5 rounded-lg p-1 min-h-[60px] bg-white/30 dark:bg-white/5">
+                    <span class="text-[10px] font-bold dark:text-slate-500">${i}</span>
+                    <div class="mt-1 flex flex-col gap-0.5">${(map[i]||[]).map(o=>`<div onclick="showDetail('${o.id}')" class="text-[8px] truncate px-1 rounded shadow-sm cursor-pointer ${getStatusClass(o.status)}">${o.nama}</div>`).join('')}</div>
+                </div>`;
+            }
+
+            const calListEl = document.getElementById('cal-list');
+            if(calListEl) {
+                calListEl.innerHTML = data.filter(o => o.deadline).sort((a,b) => new Date(a.deadline) - new Date(b.deadline)).slice(0,10).map(o=>`
+                    <div onclick="showDetail('${o.id}')" class="glass p-3 rounded-xl border-l-4 cursor-pointer hover:bg-white/5 transition-all ${o.status==='Paid Full'?'border-l-emerald-500':'border-l-blue-500'}">
+                        <h4 class="font-bold text-xs dark:text-white">${o.nama}</h4>
+                        <p class="text-[10px] text-red-500 font-bold">${formatDate(o.deadline)}</p>
+                    </div>`).join('') || '<p class="text-xs text-center text-slate-500 mt-4">Jadwal kosong</p>';
             }
         };
 
-        const changeMonth = (dir) => { currentMonth += dir; if(currentMonth > 11) { currentMonth = 0; currentYear++; } if(currentMonth < 0) { currentMonth = 11; currentYear--; } document.getElementById('filter-month').value = (currentMonth + 1).toString().padStart(2, '0'); document.getElementById('filter-year').value = currentYear; refreshAll(); };
-        const renderCalendar = (data) => {
-            const grid = document.getElementById('calendar-grid'); grid.innerHTML = '';
-            document.getElementById('cal-month-year').innerText = `${new Date(currentYear, currentMonth).toLocaleString('id-ID', { month: 'long', year: 'numeric' })}`;
-            const n = new Date(currentYear, currentMonth + 1, 0).getDate(); const s = new Date(currentYear, currentMonth, 1).getDay();
-            for(let i = 0; i < (s === 0 ? 6 : s - 1); i++) grid.innerHTML += `<div class="p-2 opacity-0"></div>`;
-            const map = {}; data.forEach(o => { if(!o.deadline) return; const [y, m, d] = o.deadline.split('-'); if(parseInt(y) === currentYear && parseInt(m)-1 === currentMonth) { let dy = parseInt(d); if(!map[dy]) map[dy] = []; map[dy].push(o); } });
-            for(let i = 1; i <= n; i++) grid.innerHTML += `<div class="border border-slate-200 dark:border-white/10 rounded-lg p-1 min-h-[70px] bg-white/30 dark:bg-white/5 hover:bg-white/50 dark:hover:bg-white/10 transition-colors"><span class="text-[10px] font-bold dark:text-white">${i}</span><div class="mt-1 flex flex-col gap-0.5">${(map[i]||[]).map(o=>`<div onclick="showDetail('${o.id}')" class="text-[8px] truncate px-1 rounded shadow-sm cursor-pointer hover:brightness-110 ${getStatusClass(o.status)}">${o.nama}</div>`).join('')}</div></div>`;
-            document.getElementById('cal-list').innerHTML = data.filter(o => o.deadline).sort((a,b) => new Date(a.deadline) - new Date(b.deadline)).map(o=>`<div onclick="showDetail('${o.id}')" class="glass p-3 rounded-xl border-l-4 cursor-pointer hover:bg-white/5 transition-all ${o.status==='Paid Full'?'border-l-emerald-500':'border-l-blue-500'}"><h4 class="font-bold text-xs dark:text-white">${o.nama}</h4><p class="text-[10px] text-red-500 font-bold">${formatDate(o.deadline)}</p></div>`).join('') || '<p class="text-xs text-center text-slate-500 mt-4">Jadwal kosong</p>';
-        };
-
         const renderAdmin = () => {
-            const tb = document.getElementById('admin-user-table'); tb.innerHTML = users.map(u => `
-                <tr class="border-b border-slate-200 dark:border-white/5 last:border-0 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
-                    <td class="py-3 font-bold dark:text-white">${u.username}</td>
-                    <td class="dark:text-slate-200">${u.nama}</td>
-                    <td class="dark:text-slate-300 text-blue-500 text-xs font-semibold">${u.contact || '-'}</td>
-                    <td><span class="bg-blue-100 text-blue-600 dark:bg-white/10 dark:text-white px-2 py-1 rounded text-[10px] font-bold">${orders.filter(o => o.userId === u.id).length} Pesanan</span></td>
-                    <td class="text-center">
-                        <div class="flex justify-center gap-2">
-                            <button onclick="openUserEditModal('${u.id}')" class="text-blue-500 w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-white/10 flex items-center justify-center transition-all"><i class="fas fa-edit text-xs"></i></button>
-                            <button onclick="deleteUser('${u.id}')" class="text-red-500 w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-white/10 flex items-center justify-center transition-all"><i class="fas fa-trash text-xs"></i></button>
-                        </div>
-                    </td>
-                </tr>`).join('');
+            const tb = document.getElementById('admin-user-table'); if(!tb) return;
+            tb.innerHTML = users.map(u => `
+                <tr class="border-b dark:border-white/5 last:border-0 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+                    <td class="py-3 font-bold dark:text-white">${u.username}</td><td class="dark:text-slate-400">${u.nama}</td><td class="dark:text-slate-500 text-blue-500 text-xs font-semibold">${u.contact || '-'}</td><td><span class="bg-blue-100 text-blue-600 dark:bg-white/10 dark:text-white px-2 py-1 rounded text-[10px] font-bold">${orders.filter(o => o.userId === u.id).length} Pesanan</span></td><td class="text-center"><div class="flex justify-center gap-2"><button onclick="openUserEditModal('${u.id}')" class="text-blue-500 w-8 h-8 rounded-lg hover:bg-blue-50 dark:hover:bg-white/10 flex items-center justify-center transition-all"><i class="fas fa-edit text-xs"></i></button><button onclick="deleteUser('${u.id}')" class="text-red-500 w-8 h-8 rounded-lg hover:bg-red-50 dark:hover:bg-white/10 flex items-center justify-center transition-all"><i class="fas fa-trash text-xs"></i></button></div></td></tr>`).join('');
         };
         const openUserEditModal = (id) => { const u = users.find(x => x.id === id); if(!u) return; document.getElementById('edit-user-id').value = u.id; document.getElementById('edit-user-name').value = u.nama; document.getElementById('edit-user-username').value = u.username; document.getElementById('edit-user-password').value = u.password; document.getElementById('user-modal').classList.remove('hidden'); };
         const closeUserModal = () => document.getElementById('user-modal').classList.add('hidden');
